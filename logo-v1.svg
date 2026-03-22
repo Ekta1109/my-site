@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  EKTA SINHA — Logo V1: Mark + Wordmark
+  Mark: Abstract "E" — vertical spine + 3 horizontal bars (middle bar in gold)
+        Reads as both the initial "E" and a ledger/column metaphor
+  Wordmark: Name in Cormorant Garamond light, subtitle in DM Sans spaced caps
+  Colors: Navy #0C1A2E / Gold #B8944A / Transparent background
+  Usage: Apply class "dark" to a parent element to switch to light-on-dark variant
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 346 76"
+     role="img"
+     aria-label="Ekta Sinha — Lending Operations Consultant">
+  <title>Ekta Sinha — Lending Operations Consultant</title>
+
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&amp;family=DM+Sans:opsz,wght@9..40,300&amp;display=swap');
+
+      /* Default: navy on transparent (for light backgrounds) */
+      .lp  { fill: #0C1A2E; }
+      .lg  { fill: #B8944A; }
+      .lps { stroke: #0C1A2E; fill: none; }
+      .lgso { stroke: #B8944A; fill: none; stroke-opacity: 0.5; }
+      .ldiv { stroke: #0C1A2E; fill: none; stroke-opacity: 0.13; }
+    </style>
+  </defs>
+
+  <!-- ═══════════════════════════════════════════
+       MARK — Geometric "E"
+       Spine (vertical) + 3 horizontal bars
+       Middle bar is gold (shorter) = accent + balance
+       Total mark: 31.5w × 32h, centered at y=38
+       ═══════════════════════════════════════════ -->
+
+  <!-- Vertical spine -->
+  <rect class="lp" x="0" y="22" width="3.5" height="32"/>
+
+  <!-- Top horizontal bar — full width, navy -->
+  <rect class="lp" x="3.5" y="22" width="28" height="3.5"/>
+
+  <!-- Middle horizontal bar — shorter, gold -->
+  <rect class="lg" x="3.5" y="36.25" width="19" height="3.5"/>
+
+  <!-- Bottom horizontal bar — full width, navy -->
+  <rect class="lp" x="3.5" y="50.5" width="28" height="3.5"/>
+
+
+  <!-- ═══════════════════════════════════════════
+       VERTICAL DIVIDER
+       ═══════════════════════════════════════════ -->
+  <line class="ldiv" x1="51" y1="12" x2="51" y2="64" stroke-width="0.8"/>
+
+
+  <!-- ═══════════════════════════════════════════
+       WORDMARK
+       ═══════════════════════════════════════════ -->
+
+  <!-- Primary name -->
+  <text x="65" y="44"
+        class="lp"
+        font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif"
+        font-weight="300"
+        font-size="21"
+        letter-spacing="3.2">EKTA SINHA</text>
+
+  <!-- Gold separator rule below name -->
+  <line class="lgso" x1="65" y1="49.5" x2="220" y2="49.5" stroke-width="0.9"/>
+
+  <!-- Subtitle — spaced caps -->
+  <text x="65" y="61"
+        class="lg"
+        font-family="'DM Sans', system-ui, sans-serif"
+        font-weight="300"
+        font-size="6.6"
+        letter-spacing="2.7">LENDING OPERATIONS CONSULTANT</text>
+
+</svg>

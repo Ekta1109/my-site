@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logo Showcase — Ekta Sinha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:opsz,wght@9..40,300;9..40,400&display=swap" rel="stylesheet">
+  <style>
+    /* ── Base ─────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: #EDEDEA;
+      color: #0C1A2E;
+      -webkit-font-smoothing: antialiased;
+      padding: 3rem 2rem 5rem;
+    }
+
+    /* ── Page header ──────────────────────────── */
+    .page-header {
+      max-width: 960px;
+      margin: 0 auto 3.5rem;
+      border-bottom: 1px solid rgba(12,26,46,0.12);
+      padding-bottom: 1.5rem;
+    }
+    .page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 1.9rem;
+      color: #0C1A2E;
+      letter-spacing: 0.01em;
+      margin-bottom: 0.35rem;
+    }
+    .page-sub {
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #B8944A;
+      font-weight: 300;
+    }
+
+    /* ── Logo section ─────────────────────────── */
+    .logo-section {
+      max-width: 960px;
+      margin: 0 auto 4rem;
+    }
+    .logo-section-label {
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(12,26,46,0.45);
+      margin-bottom: 1.25rem;
+    }
+
+    /* ── Panel grid ───────────────────────────── */
+    .panels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 4px 40px rgba(0,0,0,0.1);
+    }
+
+    .panel {
+      padding: 4rem 3.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.75rem;
+      min-height: 220px;
+      position: relative;
+    }
+    .panel-label {
+      position: absolute;
+      bottom: 1rem;
+      left: 1.5rem;
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 400;
+      opacity: 0.35;
+    }
+
+    /* Light panel */
+    .panel-light {
+      background: #F5F1E8;
+    }
+    .panel-light .panel-label { color: #0C1A2E; }
+
+    /* Dark panel */
+    .panel-dark {
+      background: #0C1A2E;
+    }
+    .panel-dark .panel-label { color: #F5F1E8; }
+
+    /* ── SVG color overrides for dark panels ──── */
+
+    /* Light panel: default navy colors (no override needed) */
+    .panel-light .lp  { fill: #0C1A2E; }
+    .panel-light .lg  { fill: #B8944A; }
+    .panel-light .lgso { stroke: #B8944A; stroke-opacity: 0.5; }
+    .panel-light .ldiv { stroke: #0C1A2E; stroke-opacity: 0.13; }
+
+    /* Dark panel: swap navy → warm cream */
+    .panel-dark .lp  { fill: #F5F1E8; }
+    .panel-dark .lg  { fill: #B8944A; }
+    .panel-dark .lgso { stroke: #B8944A; stroke-opacity: 0.7; }
+    .panel-dark .ldiv { stroke: #F5F1E8; stroke-opacity: 0.18; }
+
+    /* ── Logo sizing ──────────────────────────── */
+    .logo-v1 { width: 100%; max-width: 320px; height: auto; display: block; }
+    .logo-v2 { width: 100%; max-width: 200px; height: auto; display: block; }
+
+    /* ── Size variants row ────────────────────── */
+    .size-variants {
+      max-width: 960px;
+      margin: 0 auto 4rem;
+    }
+    .size-variants-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .size-card {
+      background: #fff;
+      border: 1px solid rgba(12,26,46,0.1);
+      border-radius: 4px;
+      padding: 2rem 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .size-card-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(12,26,46,0.35);
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(12,26,46,0.08);
+      width: 100%;
+    }
+    .size-sm { max-width: 120px; }
+    .size-md { max-width: 220px; }
+    .size-lg { max-width: 320px; }
+
+    /* ── Notes ────────────────────────────────── */
+    .notes {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .note-card {
+      background: #fff;
+      border: 1px solid rgba(12,26,46,0.1);
+      border-radius: 4px;
+      padding: 1.75rem;
+    }
+    .note-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: #0C1A2E;
+      margin-bottom: 0.75rem;
+    }
+    .note-title span { color: #B8944A; }
+    .note-body {
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: rgba(12,26,46,0.55);
+    }
+    .note-body + .note-body { margin-top: 0.5rem; }
+
+    /* ── Responsive ───────────────────────────── */
+    @media (max-width: 680px) {
+      .panels { grid-template-columns: 1fr; }
+      .size-variants-grid { grid-template-columns: 1fr 1fr; }
+      .notes { grid-template-columns: 1fr; }
+      .panel { padding: 3rem 2rem; min-height: 180px; }
+    }
+    @media (max-width: 420px) {
+      body { padding: 2rem 1rem 4rem; }
+      .size-variants-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="page-header">
+    <h1 class="page-title">Logo Showcase</h1>
+    <p class="page-sub">Ekta Sinha — Two logo options, light &amp; dark backgrounds</p>
+  </header>
+
+
+  <!-- ════════════════════════════════════════════
+       LOGO V1 — Mark + Wordmark
+       ════════════════════════════════════════════ -->
+  <section class="logo-section">
+    <p class="logo-section-label">Logo V1 — Mark + Wordmark</p>
+    <div class="panels">
+
+      <!-- Light background -->
+      <div class="panel panel-light">
+        <!-- Logo V1 inline SVG -->
+        <svg class="logo-v1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 346 76" role="img" aria-label="Ekta Sinha — Lending Operations Consultant">
+          <rect class="lp" x="0" y="22" width="3.5" height="32"/>
+          <rect class="lp" x="3.5" y="22" width="28" height="3.5"/>
+          <rect class="lg" x="3.5" y="36.25" width="19" height="3.5"/>
+          <rect class="lp" x="3.5" y="50.5" width="28" height="3.5"/>
+          <line class="ldiv" x1="51" y1="12" x2="51" y2="64" stroke-width="0.8"/>
+          <text x="65" y="44"
+                class="lp"
+                font-family="'Cormorant Garamond', Georgia, serif"
+                font-weight="300" font-size="21" letter-spacing="3.2">EKTA SINHA</text>
+          <line class="lgso" x1="65" y1="49.5" x2="220" y2="49.5" stroke-width="0.9"/>
+          <text x="65" y="61"
+                class="lg"
+                font-family="'DM Sans', system-ui, sans-serif"
+                font-weight="300" font-size="6.6" letter-spacing="2.7">LENDING OPERATIONS CONSULTANT</text>
+        </svg>
+        <div class="panel-label">Light background</div>
+      </div>
+
+      <!-- Dark background -->
+      <div class="panel panel-dark">
+        <svg class="logo-v1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 346 76" role="img" aria-label="Ekta Sinha — Lending Operations Consultant">
+          <rect class="lp" x="0" y="22" width="3.5" height="32"/>
+          <rect class="lp" x="3.5" y="22" width="28" height="3.5"/>
+          <rect class="lg" x="3.5" y="36.25" width="19" height="3.5"/>
+          <rect class="lp" x="3.5" y="50.5" width="28" height="3.5"/>
+          <line class="ldiv" x1="51" y1="12" x2="51" y2="64" stroke-width="0.8"/>
+          <text x="65" y="44"
+                class="lp"
+                font-family="'Cormorant Garamond', Georgia, serif"
+                font-weight="300" font-size="21" letter-spacing="3.2">EKTA SINHA</text>
+          <line class="lgso" x1="65" y1="49.5" x2="220" y2="49.5" stroke-width="0.9"/>
+          <text x="65" y="61"
+                class="lg"
+                font-family="'DM Sans', system-ui, sans-serif"
+                font-weight="300" font-size="6.6" letter-spacing="2.7">LENDING OPERATIONS CONSULTANT</text>
+        </svg>
+        <div class="panel-label">Dark background</div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════
+       LOGO V2 — Typographic
+       ════════════════════════════════════════════ -->
+  <section class="logo-section">
+    <p class="logo-section-label">Logo V2 — Typographic</p>
+    <div class="panels">
+
+      <!-- Light background -->
+      <div class="panel panel-light">
+        <svg class="logo-v2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 116" role="img" aria-label="Ekta Sinha — Lending Operations Consultant">
+          <line class="lgso" x1="2" y1="9" x2="58" y2="9" stroke-width="1.8"/>
+          <text x="2" y="52"
+                class="lp"
+                font-family="'Cormorant Garamond', Georgia, serif"
+                font-weight="300" font-style="italic" font-size="48" letter-spacing="-0.5">Ekta</text>
+          <text x="2" y="96"
+                class="lp"
+                font-family="'Cormorant Garamond', Georgia, serif"
+                font-weight="400" font-size="46" letter-spacing="6">SINHA</text>
+          <line class="lgso" x1="2" y1="103" x2="226" y2="103" stroke-width="1.5"/>
+          <text x="2" y="114"
+                class="lg"
+                font-family="'DM Sans', system-ui, sans-serif"
+                font-weight="300" font-size="7" letter-spacing="2.9">LENDING OPERATIONS CONSULTANT</text>
+        </svg>
+        <div class="panel-label">Light background</div>
+      </div>
+
+      <!-- Dark background -->
+      <div class="panel panel-dark">
+        <svg class="logo-v2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 116" role="img" aria-label="Ekta Sinha — Lending Operations Consultant">
+          <line class="lgso" x1="2" y1="9" x2="58" y2="9" stroke-width="1.8"/>
+          <text x="2" y="52"
+                class="lp"
+                font-family="'Cormorant Garamond', Georgia, serif"
+                font-weight="300" font-style="italic" font-size="48" letter-spacing="-0.5">Ekta</text>
+          <text x="2" y="96"
+                class="lp"
+                font-family="'Cormorant Garamond', Georgia, serif"
+                font-weight="400" font-size="46" letter-spacing="6">SINHA</text>
+          <line class="lgso" x1="2" y1="103" x2="226" y2="103" stroke-width="1.5"/>
+          <text x="2" y="114"
+                class="lg"
+                font-family="'DM Sans', system-ui, sans-serif"
+                font-weight="300" font-size="7" letter-spacing="2.9">LENDING OPERATIONS CONSULTANT</text>
+        </svg>
+        <div class="panel-label">Dark background</div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════
+       SCALE TEST — Logo V1 at small / medium / large
+       ════════════════════════════════════════════ -->
+  <section class="size-variants">
+    <p class="logo-section-label" style="margin-bottom:1.25rem">Logo V1 — Scale test</p>
+    <div class="size-variants-grid">
+
+      <div class="size-card">
+        <svg class="size-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 346 76">
+          <rect fill="#0C1A2E" x="0" y="22" width="3.5" height="32"/>
+          <rect fill="#0C1A2E" x="3.5" y="22" width="28" height="3.5"/>
+          <rect fill="#B8944A" x="3.5" y="36.25" width="19" height="3.5"/>
+          <rect fill="#0C1A2E" x="3.5" y="50.5" width="28" height="3.5"/>
+          <line stroke="#0C1A2E" stroke-opacity="0.13" fill="none" x1="51" y1="12" x2="51" y2="64" stroke-width="0.8"/>
+          <text x="65" y="44" fill="#0C1A2E" font-family="'Cormorant Garamond', Georgia, serif" font-weight="300" font-size="21" letter-spacing="3.2">EKTA SINHA</text>
+          <line stroke="#B8944A" stroke-opacity="0.5" fill="none" x1="65" y1="49.5" x2="220" y2="49.5" stroke-width="0.9"/>
+          <text x="65" y="61" fill="#B8944A" font-family="'DM Sans', system-ui, sans-serif" font-weight="300" font-size="6.6" letter-spacing="2.7">LENDING OPERATIONS CONSULTANT</text>
+        </svg>
+        <p class="size-card-label">Small — 120px</p>
+      </div>
+
+      <div class="size-card">
+        <svg class="size-md" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 346 76">
+          <rect fill="#0C1A2E" x="0" y="22" width="3.5" height="32"/>
+          <rect fill="#0C1A2E" x="3.5" y="22" width="28" height="3.5"/>
+          <rect fill="#B8944A" x="3.5" y="36.25" width="19" height="3.5"/>
+          <rect fill="#0C1A2E" x="3.5" y="50.5" width="28" height="3.5"/>
+          <line stroke="#0C1A2E" stroke-opacity="0.13" fill="none" x1="51" y1="12" x2="51" y2="64" stroke-width="0.8"/>
+          <text x="65" y="44" fill="#0C1A2E" font-family="'Cormorant Garamond', Georgia, serif" font-weight="300" font-size="21" letter-spacing="3.2">EKTA SINHA</text>
+          <line stroke="#B8944A" stroke-opacity="0.5" fill="none" x1="65" y1="49.5" x2="220" y2="49.5" stroke-width="0.9"/>
+          <text x="65" y="61" fill="#B8944A" font-family="'DM Sans', system-ui, sans-serif" font-weight="300" font-size="6.6" letter-spacing="2.7">LENDING OPERATIONS CONSULTANT</text>
+        </svg>
+        <p class="size-card-label">Medium — 220px</p>
+      </div>
+
+      <div class="size-card">
+        <svg class="size-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 346 76">
+          <rect fill="#0C1A2E" x="0" y="22" width="3.5" height="32"/>
+          <rect fill="#0C1A2E" x="3.5" y="22" width="28" height="3.5"/>
+          <rect fill="#B8944A" x="3.5" y="36.25" width="19" height="3.5"/>
+          <rect fill="#0C1A2E" x="3.5" y="50.5" width="28" height="3.5"/>
+          <line stroke="#0C1A2E" stroke-opacity="0.13" fill="none" x1="51" y1="12" x2="51" y2="64" stroke-width="0.8"/>
+          <text x="65" y="44" fill="#0C1A2E" font-family="'Cormorant Garamond', Georgia, serif" font-weight="300" font-size="21" letter-spacing="3.2">EKTA SINHA</text>
+          <line stroke="#B8944A" stroke-opacity="0.5" fill="none" x1="65" y1="49.5" x2="220" y2="49.5" stroke-width="0.9"/>
+          <text x="65" y="61" fill="#B8944A" font-family="'DM Sans', system-ui, sans-serif" font-weight="300" font-size="6.6" letter-spacing="2.7">LENDING OPERATIONS CONSULTANT</text>
+        </svg>
+        <p class="size-card-label">Large — 320px</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════
+       DESIGN NOTES
+       ════════════════════════════════════════════ -->
+  <section class="notes">
+
+    <div class="note-card">
+      <h2 class="note-title">Logo V1 <span>— Mark + Wordmark</span></h2>
+      <p class="note-body">The mark is a geometric "E" — a vertical spine with three horizontal bars. The middle bar is gold and shorter than the outer two, creating visual balance and the gold accent. It reads simultaneously as your initial and as ledger columns (a nod to reconciliation, precision, ops).</p>
+      <p class="note-body">Works well in the website nav, email signatures, and any horizontal lockup. The mark alone (just the three bars) can be used as a favicon or small-format identifier.</p>
+    </div>
+
+    <div class="note-card">
+      <h2 class="note-title">Logo V2 <span>— Typographic</span></h2>
+      <p class="note-body">"Ekta" in italic Cormorant Garamond light — personal, warm, in motion. "SINHA" in regular weight all-caps — authoritative, grounded. The contrast between the two lines creates character without needing a separate mark.</p>
+      <p class="note-body">The partial gold overline above "Ekta" creates editorial tension. The full-width gold underline below "SINHA" creates a strong institutional baseline. Works well on letterheads, proposals, and anywhere a typographic brand feels more appropriate than a logo with a symbol.</p>
+    </div>
+
+    <div class="note-card">
+      <h2 class="note-title">Colors <span>— Website match</span></h2>
+      <p class="note-body"><strong style="color:#0C1A2E">Navy #0C1A2E</strong> — primary. Becomes warm cream #F5F1E8 on dark backgrounds.</p>
+      <p class="note-body"><strong style="color:#B8944A">Gold #B8944A</strong> — accent. Consistent across light and dark. Deepens to #CFA96A on dark for warmth.</p>
+      <p class="note-body">Both logos use a transparent background — drop onto any surface without a white box.</p>
+    </div>
+
+    <div class="note-card">
+      <h2 class="note-title">Usage <span>— Recommended</span></h2>
+      <p class="note-body"><strong>Website nav:</strong> Logo V1, max-height 40px, light background.</p>
+      <p class="note-body"><strong>Email signature:</strong> Logo V1 at 180–220px wide, on white.</p>
+      <p class="note-body"><strong>LinkedIn banner / proposals:</strong> Logo V2, on cream or navy background.</p>
+      <p class="note-body"><strong>Dark sections of website:</strong> Either logo — CSS class swap handles the color switch automatically.</p>
+    </div>
+
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  EKTA SINHA — Logo V2: Typographic
+  Treatment: Stacked name with editorial serif — "Ekta" italic (personal, warm)
+             above "SINHA" all-caps regular (authoritative, precise)
+  Gold partial overline above "Ekta" creates editorial tension
+  Gold full-width underline grounds "SINHA" — a strong institutional baseline
+  Subtitle in DM Sans spaced caps
+  Colors: Navy #0C1A2E / Gold #B8944A / Transparent background
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 230 110"
+     role="img"
+     aria-label="Ekta Sinha — Lending Operations Consultant">
+  <title>Ekta Sinha — Lending Operations Consultant</title>
+
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,300&amp;family=DM+Sans:opsz,wght@9..40,300&amp;display=swap');
+
+      /* Default: navy on transparent (for light backgrounds) */
+      .lp  { fill: #0C1A2E; }
+      .lg  { fill: #B8944A; }
+      .lgso { stroke: #B8944A; fill: none; }
+    </style>
+  </defs>
+
+  <!-- ═══════════════════════════════════════════
+       GOLD PARTIAL OVERLINE
+       Sits above "Ekta" — width stops short (editorial asymmetry)
+       Signals: precision, interruption, a mark of authority
+       ═══════════════════════════════════════════ -->
+  <line class="lgso" x1="2" y1="9" x2="58" y2="9" stroke-width="1.8"/>
+
+
+  <!-- ═══════════════════════════════════════════
+       "Ekta" — Italic, light weight
+       Personal name: soft, warm, human
+       Italic = movement, forward motion
+       ═══════════════════════════════════════════ -->
+  <text x="2" y="52"
+        class="lp"
+        font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif"
+        font-weight="300"
+        font-style="italic"
+        font-size="48"
+        letter-spacing="-0.5">Ekta</text>
+
+
+  <!-- ═══════════════════════════════════════════
+       "SINHA" — Regular weight, all-caps, tracked
+       Surname: authority, precision, institutional
+       Slightly larger than "Ekta" = the anchor
+       ═══════════════════════════════════════════ -->
+  <text x="2" y="96"
+        class="lp"
+        font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif"
+        font-weight="400"
+        font-size="46"
+        letter-spacing="6">SINHA</text>
+
+
+  <!-- ═══════════════════════════════════════════
+       GOLD FULL-WIDTH UNDERLINE
+       Anchors the full name — a baseline, a ground
+       Extends to subtitle width = unified foundation
+       ═══════════════════════════════════════════ -->
+  <line class="lgso" x1="2" y1="102" x2="226" y2="102" stroke-width="1.5"/>
+
+
+  <!-- ═══════════════════════════════════════════
+       SUBTITLE
+       ═══════════════════════════════════════════ -->
+  <text x="2" y="112"
+        class="lg"
+        font-family="'DM Sans', system-ui, sans-serif"
+        font-weight="300"
+        font-size="7"
+        letter-spacing="2.9">LENDING OPERATIONS CONSULTANT</text>
+
+</svg>
